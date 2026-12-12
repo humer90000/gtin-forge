@@ -1,0 +1,12 @@
+# Domains you trust (boost) or never want images from (veto). Subdomains match automatically.
+whitelist:
+  - your-brand-site.com
+  - big-retailer.com
+blacklist:
+  - shutterstock.com
+  - alamy.com
+  - dreamstime.com
+  - istockphoto.com
+  - depositphotos.com
+  - 123rf.com
+  - gettyimages.com

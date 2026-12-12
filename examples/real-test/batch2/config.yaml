@@ -1,0 +1,11 @@
+input:
+  path: catalog.csv
+output: {dir: out, image_sizes: [1000, 400, 120]}
+run: {workers: 4, ocr: auto, respect_robots: false, user_agent: "gtin-forge-test/0.1 (portfolio test; github.com/humer90000)"}
+budget: {total_credits: 0}
+cascade:
+  - provider: openfoodfacts
+providers:
+  openfoodfacts: {cost_per_call: 0, rate_per_sec: 2}
+judge: {kind: none}
+language: {packs: [default, de, pl]}

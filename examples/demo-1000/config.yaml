@@ -1,0 +1,50 @@
+# Demo: 1000 catalogue rows against a *simulated* web (offline, free, deterministic).
+# Same code path as production - only the transport is simulated.
+# Real run: replace `cascade` with e.g. openfoodfacts -> serper and set run.transport: real.
+
+input:
+  path: catalog.csv
+  columns: {barcode: barcode, barcode_image: barcode_image, title: title, brand: brand, quantity: quantity, price: price, store: store}
+
+output:
+  dir: out
+  image_sizes: [1000, 400, 120]
+  webp_quality: 82
+
+run:
+  workers: 8
+  transport: simulated
+  ocr: auto
+  max_candidates_eval: 4
+
+budget:
+  total_credits: 2500        # hard cap; the run stops cleanly and can be resumed with a higher cap
+  per_provider: {simulated: 2200, judge: 100}
+
+cascade:
+  - provider: simulated
+    tiers: [barcode, barcode_brand, title_qty]
+
+providers:
+  simulated:
+    cost_per_call: 1
+    options:
+      world: world.jsonl
+      fail_rate: 0.03        # injected 429/503 on first attempt to exercise retries
+      latency_ms: 2
+
+scoring:
+  accept: 0.90
+  reject: 0.40
+
+domains:
+  file: domains.yaml
+
+judge:
+  kind: simulated            # fake judge for the demo (noisy oracle, 90% accurate). use kind: remote in production
+  max_judge_share: 0.05
+  cost_per_call: 1
+  options: {truth: truth.csv, accuracy: 0.90}
+
+language:
+  packs: [default, de, pl]

@@ -1,0 +1,3 @@
+multipack_words: [dwupak, trójpak, czteropak, sześciopak, opakowanie zbiorcze]
+extra_units: {szt: count, sztuk: count}
+stopwords: [do, ze, oraz]

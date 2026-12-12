@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests scripts
+      - run: python -m unittest discover -s tests -v
+      - name: Demo smoke test (200 rows, offline)
+        run: |
+          python -m gtinforge sample --out /tmp/demo --rows 200 --seed 42
+          cp examples/demo-1000/config.yaml examples/demo-1000/domains.yaml /tmp/demo/
+          cd /tmp/demo && python -m gtinforge run config.yaml --quiet && python -m gtinforge bench config.yaml --truth truth.csv

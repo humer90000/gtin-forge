@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# runtime state & downloaded third-party images (licences differ: never commit)
+out/
+**/out/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# demo inputs are tracked; local scratch is not
+scratch/

@@ -1,0 +1,8 @@
+# Your own trust lists. Subdomains are matched automatically (cdn.freshmart.example -> freshmart.example).
+whitelist:
+  - freshmart.example
+  - grocer-online.example
+  - brandhub.example
+blacklist:
+  - stockphotos.example
+  - imgfarm.example

@@ -1,0 +1,74 @@
+# Production template. Copy, edit, then:
+#   export SERPER_API_KEY=...            (keys live ONLY in environment variables)
+#   gtinforge run my.yaml --dry-run      (volume + credit forecast, no network)
+#   gtinforge run my.yaml --limit 500    (pilot on a small sample first)
+#   gtinforge run my.yaml                (full run; Ctrl+C is safe, re-run to resume)
+
+input:
+  path: catalog.csv                      # csv / tsv / jsonl / xlsx (needs openpyxl)
+  columns: {barcode: barcode, barcode_image: barcode_image, title: title, brand: brand, quantity: quantity, price: price, store: store}
+  # image_dir: pictures          # where barcode pictures live (default: next to the input file)
+  # on_conflict: text            # digits and picture disagree: text | picture
+  # `barcode` (digits) and/or `barcode_image` (picture) - at least one per row; both = duplicate dropped.
+  # Only the barcode is mandatory. More context (title/brand/quantity) = higher precision.
+
+output:
+  dir: out
+  image_sizes: [1000, 400, 120]          # square, white background, WebP
+  webp_quality: 82
+  base_url: https://cdn.example.com/products   # prefix for image_url in exports
+
+run:
+  workers: 12                            # upper bound; adapts down automatically on 429/503
+  ocr: auto                              # auto = only when cheaper evidence leaves doubt
+  skip_restricted: true                  # in-store / variable-measure codes (020-029, 200-299...) are not searchable
+  fetch_pages: true                      # read product pages for GTIN proof (JSON-LD / labelled text)
+  respect_robots: true
+  max_candidates_eval: 4
+
+budget:
+  total_credits: 6000                    # hard stop; run is resumable with a higher cap
+  per_provider: {serper: 5000, judge: 600}
+
+# Cheapest first. The cascade stops at the first confident candidate, so paid steps only see the leftovers.
+cascade:
+  - provider: localfeed                  # your own supplier feed (free)
+  - provider: openfoodfacts              # free exact lookup
+  - provider: serper
+    tiers: [barcode, barcode_brand, title_qty]
+
+providers:
+  localfeed:
+    options: {path: supplier_feed.csv, barcode_col: ean, url_col: image_url, title_col: name, page_col: product_url}
+  openfoodfacts: {cost_per_call: 0, rate_per_sec: 5}
+  serper:
+    api_key_env: SERPER_API_KEY
+    gl: us                               # search country / language: set for your market
+    hl: en
+    num: 10
+    cost_per_call: 1
+    rate_per_sec: 20
+  # searxng: {base_url: "http://localhost:8080", cost_per_call: 0}   # + run.allow_private: true
+
+scoring:
+  accept: 0.90                           # >= : matched by rules
+  reject: 0.40                           # <  : unmatched; between: gray zone -> judge / human review
+  min_side_px: 400                       # longest side of the picture
+  min_short_px: 100                      # shortest side
+  # weights / bias can be re-fitted from your own labels:  gtinforge bench my.yaml --truth labels.csv --calibrate
+
+domains:
+  file: domains.yaml                     # your whitelist / blacklist (see config/domains.example.yaml)
+
+judge:
+  kind: none                             # none | remote (needs endpoint+model, messages-style json api)
+  # kind: remote
+  # endpoint: https://your-llm-host.example/v1/messages
+  # model: your-vision-model
+  # headers: {x-api-version: "1"}
+  api_key_env: JUDGE_API_KEY
+  max_judge_share: 0.05                  # at most 5% of all items may ever reach the judge
+  image_px: 512
+
+language:
+  packs: [default]                       # add more: de, pl, or your own lang/<code>.yaml (multipack words, stopwords)

@@ -1,0 +1,29 @@
+# Language pack: words that signal multi-packs / bundles. Add your own in lang/<code>.yaml
+# and enable it with `language.packs: [default, de]` in the pipeline config.
+multipack_words:
+  - multipack
+  - multi-pack
+  - multi pack
+  - bundle
+  - value pack
+  - family pack
+  - twin pack
+  - twinpack
+  - "pack of"
+  - "set of"
+  - "case of"
+  - "box of"
+  - "lot de"
+  - "lote de"
+  - "pack de"
+  - mehrfachpack
+  - multipackung
+  - sparpack
+  - wielopak
+  - zestaw
+  - набор
+  - комплект
+  - упаковка из
+  - мультипак
+extra_units: {}
+stopwords: [the, and, of, with, for, new, de, la, el, le, les, der, die, das, und, mit, i, w, z, na]

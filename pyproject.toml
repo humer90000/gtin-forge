@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gtin-forge"
+version = "0.1.0"
+description = "Resumable, budget-aware pipeline that turns barcodes into verified, standardised product images."
+readme = "README.md"
+keywords = ["barcode", "gtin", "ean", "product-images", "catalog", "ecommerce", "data-pipeline", "open-food-facts"]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = ["Pillow>=10.0", "numpy>=1.24", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+ocr = ["pytesseract>=0.3.10"]          # also needs the `tesseract` binary on PATH
+xlsx = ["openpyxl>=3.1"]
+dev = ["pytest>=7", "ruff>=0.5", "pytesseract>=0.3.10"]
+
+[project.urls]
+Homepage = "https://github.com/humer90000/gtin-forge"
+
+[project.scripts]
+gtinforge = "gtinforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gtinforge = ["lang/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E701", "E702", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F401", "E402"]
+"src/gtinforge/providers/__init__.py" = ["F401"]

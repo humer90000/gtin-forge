@@ -1,0 +1,27 @@
+{
+  "rows": 1002,
+  "products": 970,
+  "invalid": 16,
+  "restricted": 19,
+  "duplicates": 32,
+  "excel_sci": 1,
+  "zero_stripped": 7,
+  "pictures_only": 210,
+  "pictures_and_digits": 195,
+  "pictures_fixing_bad_digits": 5,
+  "scenarios": {
+    "clean": 505,
+    "no_gtin": 92,
+    "qty_unknown": 29,
+    "wrong_size": 77,
+    "multipack": 40,
+    "watermark": 21,
+    "lowres": 34,
+    "broken": 16,
+    "gtin_conflict": 29,
+    "nothing": 58,
+    "ambiguous": 28,
+    "lifestyle": 24,
+    "wrong_variant": 17
+  }
+}

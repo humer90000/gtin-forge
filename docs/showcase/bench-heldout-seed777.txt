@@ -1,0 +1,20 @@
+evaluated items      : 477  (with a correct image available: 309)
+matched              : 300  (correct 298, wrong 2)
+precision of matched : 99.3%   95% CI 97.6-99.8%
+recall               : 96.4%
+coverage (matched/all): 62.9%   uncertain (to human/judge): 7
+
+scenario           n    ok  WRONG  uncert  miss  ok-none
+ambiguous         13     8      0       1     4        0
+broken            16     0      0       0     0       16
+clean            237   236      0       0     1        0
+gtin_conflict     17     0      0       0     0       17
+lifestyle         12     0      0       0     0       12
+lowres            15     0      0       0     0       15
+multipack         24     0      0       0     0       24
+no_gtin           40    38      0       0     2        0
+nothing           21     0      0       0     0       21
+qty_unknown       19    16      0       2     1        0
+watermark         13     0      0       0     0       13
+wrong_size        35     0      0       0     0       35
+wrong_variant     15     0      2       4     0        9

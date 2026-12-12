@@ -1,0 +1,3 @@
+multipack_words: [doppelpack, dreierpack, vierpack, sechserpack, großpackung, vorteilspack]
+extra_units: {}
+stopwords: [ein, eine, im, in, aus, von, zum, zur]
